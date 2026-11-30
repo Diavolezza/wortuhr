@@ -5,6 +5,8 @@ import Foundation
 struct AppTexts {
     let settings, done, fullScreen: String
     let sectionApp, keepAwake, screenSaver: String
+    /// iPhone/iPad: the developer's other apps at the end of the settings
+    let otherApps, opensAppStore: String
     let sectionShare, shareFooter, copied, pasteFailed: String
     /// Help menu (Mac): opens the support page
     let help: String
@@ -24,6 +26,7 @@ struct AppTexts {
         settings: "Einstellungen", done: "Fertig", fullScreen: "Vollbild",
         sectionApp: "App", keepAwake: "Bildschirm nicht abschalten",
         screenSaver: "Wortuhr als Bildschirmschoner für den Mac",
+        otherApps: "Weitere Apps vom selben Entwickler", opensAppStore: "Öffnet den App Store",
         sectionShare: "Einstellungen übertragen",
         shareFooter: "Kopiert die Einstellungen als Text oder übernimmt sie aus der Zwischenablage – auch zwischen App und Bildschirmschoner (Optionen …).",
         copied: "Die Einstellungen sind in der Zwischenablage.",
@@ -34,6 +37,7 @@ struct AppTexts {
         settings: "Settings", done: "Done", fullScreen: "Full screen",
         sectionApp: "App", keepAwake: "Keep the screen on",
         screenSaver: "Wortuhr as a screen saver for the Mac",
+        otherApps: "More apps by the same developer", opensAppStore: "Opens the App Store",
         sectionShare: "Transfer settings",
         shareFooter: "Copies the settings as text or takes them from the clipboard – also between the app and the screen saver (Options …).",
         copied: "The settings are on the clipboard.",
@@ -44,6 +48,7 @@ struct AppTexts {
         settings: "Settings", done: "Done", fullScreen: "Full Screen",
         sectionApp: "App", keepAwake: "Keep the screen on",
         screenSaver: "Wortuhr as a screen saver for the Mac",
+        otherApps: "More apps by the same developer", opensAppStore: "Opens the App Store",
         sectionShare: "Transfer settings",
         shareFooter: "Copies the settings as text or takes them from the clipboard – also between the app and the screen saver (Options …).",
         copied: "The settings are on the clipboard.",
@@ -54,6 +59,7 @@ struct AppTexts {
         settings: "Réglages", done: "OK", fullScreen: "Plein écran",
         sectionApp: "App", keepAwake: "Garder l’écran allumé",
         screenSaver: "Wortuhr comme économiseur d’écran pour Mac",
+        otherApps: "Autres apps du même développeur", opensAppStore: "Ouvre l’App Store",
         sectionShare: "Transférer les réglages",
         shareFooter: "Copie les réglages sous forme de texte ou les reprend du presse-papiers – aussi entre l’app et l’économiseur d’écran (Options…).",
         copied: "Les réglages sont dans le presse-papiers.",
@@ -64,6 +70,7 @@ struct AppTexts {
         settings: "Impostazioni", done: "Fine", fullScreen: "Schermo intero",
         sectionApp: "App", keepAwake: "Mantieni lo schermo acceso",
         screenSaver: "Wortuhr come salvaschermo per il Mac",
+        otherApps: "Altre app dello stesso sviluppatore", opensAppStore: "Apre l’App Store",
         sectionShare: "Trasferisci le impostazioni",
         shareFooter: "Copia le impostazioni come testo o le riprende dagli appunti – anche tra l’app e il salvaschermo (Opzioni…).",
         copied: "Le impostazioni sono negli appunti.",
@@ -74,6 +81,7 @@ struct AppTexts {
         settings: "Ajustes", done: "OK", fullScreen: "Pantalla completa",
         sectionApp: "App", keepAwake: "Mantener la pantalla encendida",
         screenSaver: "Wortuhr como salvapantallas para Mac",
+        otherApps: "Más apps del mismo desarrollador", opensAppStore: "Abre la App Store",
         sectionShare: "Transferir los ajustes",
         shareFooter: "Copia los ajustes como texto o los toma del portapapeles – también entre la app y el salvapantallas (Opciones…).",
         copied: "Los ajustes están en el portapapeles.",

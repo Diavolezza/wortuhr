@@ -95,11 +95,19 @@ Purpose and audience: Wortuhr ("word clock" in German) is a clock that shows the
 
 How to use: Launch the app – the clock appears full screen at once. No account, login or sample files are needed. Tap the clock (iPhone/iPad) or press Command-comma (Mac) to open the settings: language, colours, typeface, size, cross-fade, minute bar, slow drift (burn-in protection) and "Keep the screen on". "Copy" and "Paste" transfer the settings as one line of text, also to and from the screen saver. On the Mac, double-click the clock for full screen. Widgets: long-press the Home Screen, tap "Edit" → "Add Widget", choose "Wortuhr – Word Clock" (small, medium or large); long-press a widget → "Edit Widget" to choose language, faceplate and lit colour per widget. The widgets also work in StandBy.
 
-External services: none. The app has no server, no accounts, no analytics, no ads and no network access; it stores only its settings on the device. The link "Wortuhr as a screen saver for the Mac" in the settings opens the project page of the free, open-source screen saver on GitHub in the browser; there is nothing to buy.
+External services: none. The app has no server, no accounts, no analytics, no ads and no network access; it stores only its settings on the device. The link "Wortuhr as a screen saver for the Mac" in the settings opens the project page of the free, open-source screen saver on GitHub in the browser; there is nothing to buy. On iPhone and iPad, the section "More apps by the same developer" at the end of the settings links to the App Store pages of the developer's other apps; these are plain links, there is no advertising and no tracking.
 
 Regions: the app works the same in all regions. The language of the clock is chosen in the settings (on first start it follows the device language).
 
 Regulated industry or third-party material: not applicable. All letter grids, texts and graphics are my own work; the typefaces are the system fonts of iOS and macOS.
+
+## What's New in 1.3
+
+Deutsch:
+Neue Einstellung für Widgets: „Front: Automatisch (hell/dunkel)“. Im hellen Erscheinungsbild ist das Widget weiß mit dunklen Buchstaben, im dunklen zeigt es die Farben der App. Auf iPhone und iPad stehen am Ende der Einstellungen weitere Apps vom selben Entwickler.
+
+English:
+New widget option: "Faceplate: Automatic (light/dark)". In light appearance the widget is white with dark letters; in dark appearance it shows the app's colours. On iPhone and iPad, the end of the settings lists more apps by the same developer.
 
 ## What's New in 1.2.1
 

@@ -46,19 +46,21 @@ enum WidgetLanguage: String, AppEnum {
     var value: Language? { Language(rawValue: rawValue) }
 }
 
-/// Order and colours as ClockStyle.frontPresets.
+/// Fixed faceplates in the order and colours of ClockStyle.frontPresets; "auto" follows the system:
+/// in light mode a white faceplate with charcoal letters, in dark mode the app's colours.
 enum WidgetFront: String, AppEnum {
-    case app, black, graphite, midnight, forest, brick, chalk
+    case app, auto, black, graphite, midnight, forest, brick, chalk
 
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Faceplate"
     static let caseDisplayRepresentations: [WidgetFront: DisplayRepresentation] = [
-        .app: "Same as the app", .black: "Deep black", .graphite: "Graphite", .midnight: "Midnight blue",
-        .forest: "Forest green", .brick: "Brick red", .chalk: "Chalk white",
+        .app: "Same as the app", .auto: "Automatic (light/dark)", .black: "Deep black", .graphite: "Graphite",
+        .midnight: "Midnight blue", .forest: "Forest green", .brick: "Brick red", .chalk: "Chalk white",
     ]
 
     var hex: String? {
-        guard let i = Self.allCases.firstIndex(of: self), i > 0 else { return nil }
-        return ClockStyle.frontPresets[i - 1]
+        let fixed: [WidgetFront] = [.black, .graphite, .midnight, .forest, .brick, .chalk]
+        guard let i = fixed.firstIndex(of: self) else { return nil }
+        return ClockStyle.frontPresets[i]
     }
 }
 
@@ -83,6 +85,8 @@ enum WidgetLit: String, AppEnum {
 struct ClockEntry: TimelineEntry {
     let date: Date
     let style: ClockStyle
+    /// Faceplate "Automatic (light/dark)": the view picks the colours from the system appearance.
+    var followsAppearance = false
 }
 
 struct Provider: AppIntentTimelineProvider {
@@ -96,13 +100,15 @@ struct Provider: AppIntentTimelineProvider {
         return s
     }
 
+    private func follows(_ config: ClockWidgetIntent?) -> Bool { config?.front == .auto }
+
     func placeholder(in context: Context) -> ClockEntry {
         ClockEntry(date: .now, style: style(nil))
     }
 
     func snapshot(for configuration: ClockWidgetIntent, in context: Context) async -> ClockEntry {
         Diag.log("snapshot family=\(context.family) preview=\(context.isPreview)")
-        return ClockEntry(date: .now, style: style(configuration))
+        return ClockEntry(date: .now, style: style(configuration), followsAppearance: follows(configuration))
     }
 
     /// One entry per minute, then WidgetKit asks again. macOS stores every entry of a timeline as
@@ -124,7 +130,10 @@ struct Provider: AppIntentTimelineProvider {
     func timeline(for configuration: ClockWidgetIntent, in context: Context) async -> Timeline<ClockEntry> {
         let s = style(configuration)
         let start = Calendar.current.dateInterval(of: .minute, for: .now)?.start ?? .now
-        let entries = (0..<Self.entryCount(for: context.displaySize)).map { ClockEntry(date: start.addingTimeInterval(Double($0) * 60), style: s) }
+        let auto = follows(configuration)
+        let entries = (0..<Self.entryCount(for: context.displaySize)).map {
+            ClockEntry(date: start.addingTimeInterval(Double($0) * 60), style: s, followsAppearance: auto)
+        }
         Diag.log("timeline family=\(context.family) preview=\(context.isPreview) lang=\(s.language.rawValue) "
                  + "front=\(s.front) entries=\(entries.count) \(Diag.stamp(entries[0].date))–\(Diag.stamp(entries[entries.count - 1].date))")
         return Timeline(entries: entries, policy: .atEnd)
@@ -136,9 +145,11 @@ struct Provider: AppIntentTimelineProvider {
 struct WortuhrWidgetView: View {
     let entry: ClockEntry
     @Environment(\.widgetRenderingMode) private var renderingMode
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        let style = entry.style.forWidget(mono: renderingMode != .fullColor)
+        let style = entry.style.forAppearance(light: entry.followsAppearance && colorScheme == .light)
+            .forWidget(mono: renderingMode != .fullColor)
         // Diagnostics: only the entry of the current minute and every tenth minute (each entry is
         // rendered several times – per rendering mode and appearance)
         let _ = (abs(entry.date.timeIntervalSinceNow) < 60 || Calendar.current.component(.minute, from: entry.date) % 10 == 0)

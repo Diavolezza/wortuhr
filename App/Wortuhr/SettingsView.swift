@@ -62,6 +62,37 @@ struct SettingsView: View {
                 Link(a.screenSaver, destination: URL(string: "https://github.com/Diavolezza/wortuhr")!)
             }
 
+            #if os(iOS)
+            if !OtherApp.available.isEmpty {
+                Section(a.otherApps) {
+                    ForEach(OtherApp.available) { app in
+                        if let url = app.url {
+                            Link(destination: url) {
+                                HStack(spacing: 14) {
+                                    Image(app.icon)
+                                        .resizable()
+                                        .frame(width: 44, height: 44)
+                                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                        .accessibilityHidden(true)
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(verbatim: app.name).font(.headline)
+                                        Text(verbatim: app.subtitle(ui)).font(.footnote).foregroundStyle(.secondary)
+                                    }
+                                    Spacer(minLength: 0)
+                                    Image(systemName: "arrow.up.right")
+                                        .font(.footnote)
+                                        .foregroundStyle(.secondary)
+                                        .accessibilityHidden(true)
+                                }
+                                .foregroundStyle(.primary)
+                            }
+                            .accessibilityHint(Text(verbatim: a.opensAppStore))
+                        }
+                    }
+                }
+            }
+            #endif
+
             Section {
                 Button(t.copy) {
                     Clipboard.string = store.style.exchange.text

@@ -162,6 +162,17 @@ extension ClockStyle {
         }
         return s
     }
+
+    /// Widget faceplate "Automatic (light/dark)" in light mode: white like the system's widgets,
+    /// charcoal letters, no glow (light does not show on white). Otherwise unchanged.
+    func forAppearance(light: Bool) -> ClockStyle {
+        guard light else { return self }
+        var s = self
+        s.front = "#ffffff"
+        s.lit = ClockStyle.litPresets[5]
+        s.glow = 0
+        return s
+    }
 }
 
 extension Color {
