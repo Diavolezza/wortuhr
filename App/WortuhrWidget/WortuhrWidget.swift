@@ -6,6 +6,9 @@ import WidgetKit
 struct WortuhrWidgets: WidgetBundle {
     var body: some Widget {
         WortuhrWidget()
+        TestWidget1()  // TEST ONLY
+        TestWidget2()  // TEST ONLY
+        TestWidget3()  // TEST ONLY
     }
 }
 
