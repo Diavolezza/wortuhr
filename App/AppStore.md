@@ -104,10 +104,10 @@ Regulated industry or third-party material: not applicable. All letter grids, te
 ## What's New in 1.3
 
 Deutsch:
-Neue Einstellung für Widgets: „Front: Automatisch (hell/dunkel)“. Im hellen Erscheinungsbild ist das Widget weiß mit dunklen Buchstaben, im dunklen zeigt es die Farben der App. Auf iPhone und iPad stehen am Ende der Einstellungen weitere Apps vom selben Entwickler.
+Neue Einstellung für Widgets: „Front: Automatisch (hell/dunkel)“. Im hellen Erscheinungsbild ist das Widget weiß mit dunklen Buchstaben, im dunklen zeigt es die Farben der App. Auf iPhone und iPad stehen am Ende der Einstellungen weitere Apps vom selben Entwickler. Das große Widget auf dem Mac übernimmt Änderungen schneller.
 
 English:
-New widget option: "Faceplate: Automatic (light/dark)". In light appearance the widget is white with dark letters; in dark appearance it shows the app's colours. On iPhone and iPad, the end of the settings lists more apps by the same developer.
+New widget option: "Faceplate: Automatic (light/dark)". In light appearance the widget is white with dark letters; in dark appearance it shows the app's colours. On iPhone and iPad, the end of the settings lists more apps by the same developer. The large widget on the Mac takes on changes faster.
 
 ## What's New in 1.2.1
 
@@ -136,5 +136,5 @@ New minute bar: narrower, as high as the letters and with square corners like th
 ## Checklist for a new version
 
 1. Raise `MARKETING_VERSION` (new version) and `CURRENT_PROJECT_VERSION` (every upload) in `App/project.yml`, run `App/build.sh`.
-2. Xcode: Any iOS Device → Product → Archive → Distribute App → App Store Connect → Upload; the same with Any Mac.
+2. `bash App/release.sh` (archives and uploads macOS and iOS; `mac` or `ios` for one platform only).
 3. App Store Connect: new version for iOS and macOS, "What's New" (de, en), select the build, add for review, submit.

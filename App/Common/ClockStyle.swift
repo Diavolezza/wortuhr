@@ -171,6 +171,10 @@ extension ClockStyle {
         s.front = "#ffffff"
         s.lit = ClockStyle.litPresets[5]
         s.glow = 0
+        // Without the glow the letters look thinner than in dark mode: one weight heavier
+        // (Light → Regular → Medium → Bold)
+        let ws = ClockStyle.weights.map(\.1)
+        if let i = ws.lastIndex(where: { $0 <= weight }) { s.weight = ws[min(i + 1, ws.count - 1)] }
         return s
     }
 }

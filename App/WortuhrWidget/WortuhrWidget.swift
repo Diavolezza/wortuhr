@@ -6,9 +6,6 @@ import WidgetKit
 struct WortuhrWidgets: WidgetBundle {
     var body: some Widget {
         WortuhrWidget()
-        TestWidget1()  // TEST ONLY
-        TestWidget2()  // TEST ONLY
-        TestWidget3()  // TEST ONLY
     }
 }
 
@@ -116,15 +113,16 @@ struct Provider: AppIntentTimelineProvider {
 
     /// One entry per minute, then WidgetKit asks again. macOS stores every entry of a timeline as
     /// an image and rejects timelines above about 10 MB ("too large timeline archive"); the widget
-    /// then keeps showing its last entry. Measured: large Mac widget about 170–340 KB per entry
-    /// depending on the settings, the archive grows with the area of the widget.
-    /// So: 60 entries (an hour, 24 reloads a day) for the small and medium widget, fewer for larger
-    /// ones – 28 for the large Mac widget (at most about 9.6 MB, a reload every 28 minutes).
+    /// then keeps showing its last entry. Measured: large Mac widget about 170–410 KB per entry
+    /// depending on the settings and the time shown, the archive grows with the area of the widget;
+    /// 10.26 MB were accepted, 11.13 MB rejected. 28 entries reached 11.4 MB.
+    /// So: 60 entries (an hour) for the small and medium widget, fewer for larger ones – 20 for the
+    /// large Mac widget (about 8.2 MB at 410 KB per entry, a reload every 20 minutes).
     static func entryCount(for size: CGSize) -> Int {
         #if os(macOS)
         let side = min(size.width, size.height)
         guard side > 0 else { return 60 }
-        return max(10, min(60, Int(28 * (344 / side) * (344 / side))))
+        return max(10, min(60, Int(20 * (344 / side) * (344 / side))))
         #else
         return 60
         #endif

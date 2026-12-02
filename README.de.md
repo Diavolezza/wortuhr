@@ -109,9 +109,10 @@ Gemessen auf dem Mac mit einem Diagnoseprotokoll in Debug-Builds:
   Prozessorzeit pro Zeitleiste.
 - 60 Einträge sind der Kompromiss: Einen ganzen Tag (1440 Einträge) bricht das System ab, weniger Einträge
   bräuchten häufiger ein Neuladen, und jedes Neuladen zeichnet wieder eine ganze Zeitleiste.
-- Ausnahme: Das große Mac-Widget bekommt 28 Einträge. macOS speichert jeden Eintrag als Bild und lehnt
-  Zeitleisten über etwa 10 MB ab („too large timeline archive“); mit 60 Einträgen kam das große Widget
-  auf etwa 20 MB und zeigte dann stundenlang seinen letzten Eintrag.
+- Ausnahme: Das große Mac-Widget bekommt 20 Einträge. macOS speichert jeden Eintrag als Bild und lehnt
+  Zeitleisten über etwa 10 MB ab („too large timeline archive“); das Widget zeigt dann stundenlang seinen
+  letzten Eintrag. Mit 60 Einträgen kam das große Widget auf etwa 20 MB, mit 28 Einträgen auf bis zu 11,4 MB
+  (ein Eintrag braucht je nach angezeigter Uhrzeit bis zu etwa 410 KB).
 - Die App lädt die Widgets nur neu, wenn es nötig ist – wenn die App aktiv wird (auch nach einem Klick auf
   ein Widget) und wenn der Mac aufwacht – und höchstens einmal pro Minute. Ein Neuladen jede Minute gibt es nicht.
 - Nachts holt das System selbst bei kurzen dunklen Aufwachphasen etwa alle zwei Stunden eine neue Zeitleiste.
