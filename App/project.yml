@@ -12,8 +12,8 @@ settings:
     DEVELOPMENT_TEAM: H2TPCP2Q8W   # paid developer account (Gerhard Wanner)
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.3"
-    CURRENT_PROJECT_VERSION: "17"
+    MARKETING_VERSION: "1.4"
+    CURRENT_PROJECT_VERSION: "24"
     TARGETED_DEVICE_FAMILY: "1,2"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
     DEAD_CODE_STRIPPING: YES
@@ -90,6 +90,8 @@ targets:
         CFBundleLocalizations: [en, de, fr, it, es]
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        UIAppFonts: [WortuhrBar30.ttf, WortuhrBar31.ttf, WortuhrBar32.ttf, WortuhrBar33.ttf, WortuhrBar34.ttf, WortuhrBar35.ttf, WortuhrBar36.ttf, WortuhrBar37.ttf, WortuhrBar38.ttf, WortuhrBar39.ttf, WortuhrBar40.ttf, WortuhrBar41.ttf, WortuhrBar42.ttf, WortuhrBar43.ttf, WortuhrBar44.ttf, WortuhrBar45.ttf, WortuhrBar46.ttf, WortuhrBar47.ttf, WortuhrBar48.ttf, WortuhrBar49.ttf, WortuhrBar50.ttf, WortuhrBar51.ttf, WortuhrBar52.ttf, WortuhrBar53.ttf, WortuhrBar54.ttf, WortuhrBar55.ttf, WortuhrBar56.ttf, WortuhrBar57.ttf, WortuhrBar58.ttf, WortuhrBar59.ttf, WortuhrBar60.ttf, WortuhrBar61.ttf, WortuhrBar62.ttf, WortuhrBar63.ttf, WortuhrBar64.ttf, WortuhrBar65.ttf, WortuhrBar66.ttf, WortuhrBar67.ttf, WortuhrBar68.ttf, WortuhrBar69.ttf, WortuhrBar70.ttf, WortuhrBar71.ttf, WortuhrBar72.ttf, WortuhrBar73.ttf, WortuhrBar74.ttf, WortuhrBar75.ttf, WortuhrBar76.ttf, WortuhrBar77.ttf, WortuhrBar78.ttf, WortuhrBar79.ttf, WortuhrBar80.ttf, WortuhrBar81.ttf, WortuhrBar82.ttf, WortuhrBar83.ttf, WortuhrBar84.ttf, WortuhrBar85.ttf, WortuhrBar86.ttf, WortuhrBar87.ttf, WortuhrBar88.ttf, WortuhrBar89.ttf, WortuhrBar90.ttf]   # live minute bar (LiveBar in Common/WordClockView.swift)
+        ATSApplicationFontsPath: "."
     settings:
       base:
         PRODUCT_NAME: WortuhrWidget

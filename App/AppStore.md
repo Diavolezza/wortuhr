@@ -101,6 +101,14 @@ Regions: the app works the same in all regions. The language of the clock is cho
 
 Regulated industry or third-party material: not applicable. All letter grids, texts and graphics are my own work; the typefaces are the system fonts of iOS and macOS.
 
+## What's New in 1.4
+
+Deutsch:
+Die Widgets bleiben zuverlässiger aktuell, auch nach dem Ruhezustand: Sie brauchen nur noch ein Bild alle fünf Minuten, den Minutenbalken dazwischen füllt das System selbst.
+
+English:
+The widgets stay up to date more reliably, also after sleep: they need only one image every five minutes, and the system fills the minute bar in between by itself.
+
 ## What's New in 1.3
 
 Deutsch:

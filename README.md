@@ -104,14 +104,17 @@ writes for the widgets which app provides them and which timelines macOS accepte
 
 Measured on a Mac with a diagnostic log in debug builds:
 
-- A widget gets a timeline of 60 entries, one per minute. The system draws each entry four times
-  (for the different display modes), 12–19 ms each – about 3.3–3.8 s of processor time per timeline.
-- 60 entries are the compromise: a whole day (1440 entries) is cut off by the system, fewer entries
-  would need more frequent reloads, and every reload draws a full timeline again.
-- Exception: the large Mac widget gets 20 entries. macOS stores every entry as an image and rejects
-  timelines above about 10 MB ("too large timeline archive"); the widget then keeps showing its last
-  entry for hours. With 60 entries the large widget reached about 20 MB, with 28 entries up to 11.4 MB
-  (an entry takes up to about 410 KB, depending on the time shown).
+- A widget gets one entry per five-minute step, as the words change only every five minutes. The system
+  fills the minute bar in between by itself: it is a timer text that counts up from the last five-minute
+  step ("0:00" … "4:59") in a font of its own (`WortuhrBar`, made by `App/tools/make_bar_font.py`) that
+  shows only the minute digit – as a bar of 0–4 quarters.
+- macOS stores every entry as an image and rejects timelines above about 10 MB ("too large timeline
+  archive"); the widget then keeps showing its last entry for hours. An entry of the large Mac widget takes
+  up to about 410 KB, depending on the time shown. And the system reloads a widget only about 40–70 times a day.
+- So: 24 entries (two hours) for the small and medium widget and on iPhone/iPad, 20 entries (100 minutes,
+  about 8 MB) for the large Mac widget – about 12–15 reloads a day while the device is awake. Before, there
+  was one entry per minute; with 28 entries the large widget reached up to 11.4 MB and was rejected, with 20
+  the daily budget was not enough.
 - The app reloads the widgets only when it is needed – when the app becomes active (also after a click
   on a widget) and when the Mac wakes up – and at most once a minute. There is no reload every minute.
 - At night the system itself fetches a new timeline about every two hours during short dark wake-ups.

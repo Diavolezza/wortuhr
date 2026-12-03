@@ -1,3 +1,4 @@
+import CoreText
 import SwiftUI
 import WidgetKit
 
@@ -10,6 +11,9 @@ struct WordClockView: View {
     var plate = true
     /// Seconds since start for the slow drift (burn-in protection), nil = no drift.
     var driftTime: TimeInterval? = nil
+    /// Widgets: start of the five-minute step shown. The minute bar then fills by itself, as a timer
+    /// text the system keeps counting (see LiveBar), so a widget needs one entry per five minutes.
+    var liveBar: Date? = nil
 
     var body: some View {
         GeometryReader { geo in
@@ -17,7 +21,7 @@ struct WordClockView: View {
             let side = floor(min(geo.size.width, geo.size.height) * scale)
             if plate {
                 let d = drift(in: geo.size, side: side)
-                ClockPlate(style: style, side: side, date: date, plate: true)
+                ClockPlate(style: style, side: side, date: date, plate: true, liveBar: liveBar)
                     .frame(width: side, height: side)
                     .position(x: geo.size.width / 2 + d.width, y: geo.size.height / 2 + d.height)
                     .animation(.linear(duration: 2), value: driftTime)
@@ -29,7 +33,7 @@ struct WordClockView: View {
                     // The whole tile in the plate colour: iOS 26 draws the widget background
                     // (containerBackground) lighter, which showed as grey bands above and below the plate.
                     if !style.mono { Rectangle().fill(style.frontColor) }
-                    ClockPlate(style: style, side: side, date: date, plate: false)
+                    ClockPlate(style: style, side: side, date: date, plate: false, liveBar: liveBar)
                         .frame(width: side, height: side)
                 }
                 .frame(width: w, height: h)
@@ -55,6 +59,7 @@ private struct ClockPlate: View {
     let side: CGFloat
     let date: Date
     let plate: Bool
+    let liveBar: Date?
 
     var body: some View {
         let t = Calendar.current.dateComponents([.hour, .minute], from: date)
@@ -115,20 +120,32 @@ private struct ClockPlate: View {
     /// Minutes past the five-minute step: a bar in the minute cell (a square the size of a letter
     /// cell, 20 × 20 units: 65 % as wide as an "E" of the letter font, as high as the capitals and centred like them, square corners).
     /// Rail in the colour of the unlit letters, the part filled from below in the lit colour, one quarter per minute
-    /// (full at four minutes).
+    /// (full at four minutes). With liveBar the filled part is the live timer text of LiveBar.
     private func minuteBar(_ face: ClockFace, level: CGFloat, pt: CGFloat, g: CGFloat) -> some View {
         let gx0 = side * 0.0667, gw = side * 0.8667
         let gy0 = side * 0.07, gh = side * 0.86
         let cw = gw / CGFloat(ClockFace.cols), ch = gh / CGFloat(ClockFace.rows)
         let cap = style.capHeight(size: pt)
+        let width = style.glyphWidth("E", size: pt) * 0.65
         return ZStack(alignment: .bottom) {
-            Rectangle().fill(style.offColor)
-            Rectangle().fill(style.litColor)
-                .frame(height: cap * level)
-                .shadow(color: style.litColor.opacity(g > 0 && plate ? 0.95 * 0.85 : 0), radius: plate ? pt * 0.3 * g * 0.53 : 0)
-                .widgetAccentable(style.mono)
+            if let liveBar {
+                // Widgets: rail and fill are both live timer texts in the same font, so the system draws them
+                // exactly alike (a drawn rectangle as rail lands on whole pixels, the text does not – the fill
+                // stood up to half a pixel beside the rail). The rail's timer starts four minutes earlier and runs
+                // to the end of the step, so its minute digit is always 4–9: always the full bar.
+                LiveBar(from: liveBar.addingTimeInterval(-240), to: liveBar.addingTimeInterval(300),
+                        width: width, height: cap, color: style.offColor)
+                LiveBar(from: liveBar, to: liveBar.addingTimeInterval(300), width: width, height: cap, color: style.litColor)
+                    .widgetAccentable(style.mono)
+            } else {
+                Rectangle().fill(style.offColor)
+                Rectangle().fill(style.litColor)
+                    .frame(height: cap * level)
+                    .shadow(color: style.litColor.opacity(g > 0 && plate ? 0.95 * 0.85 : 0), radius: plate ? pt * 0.3 * g * 0.53 : 0)
+                    .widgetAccentable(style.mono)
+            }
         }
-        .frame(width: style.glyphWidth("E", size: pt) * 0.65, height: cap)
+        .frame(width: width, height: cap)
         .position(x: gx0 + cw * (CGFloat(face.minute.col) + 0.5), y: gy0 + ch * (CGFloat(face.minute.row) + 0.5))
     }
 
@@ -202,4 +219,47 @@ private struct Glyph: View {
             Text(text).font(font).foregroundStyle(color)
         }
     }
+}
+
+/// The filled part of the minute bar in widgets, drawn by the system without new timeline entries:
+/// a timer text that counts up from the start of the five-minute step ("0:00" … "4:59"). The fonts
+/// WortuhrBar30 … WortuhrBar90 (App/tools/make_bar_font.py) show only the minute digit, as a bar of
+/// 0–4 quarters; the colon and the seconds are empty glyphs without width. Font size = height of the bar;
+/// the font is chosen by the width ratio, so that the glyph fits the rail without any scaling (a live text
+/// stretched with scaleEffect did not show in the widget, the unscaled prototype did).
+struct LiveBar: View {
+    let from: Date
+    let to: Date
+    let width: CGFloat
+    let height: CGFloat
+    let color: Color
+
+    var body: some View {
+        let _ = LiveBarFont.registered
+        Text(timerInterval: from...to, countsDown: false)
+            .font(.custom(LiveBarFont.name(width: width, height: height), fixedSize: height))
+            .foregroundStyle(color)
+            .frame(width: width, height: height, alignment: .bottom)
+    }
+}
+
+/// The fonts of LiveBar, in the widget extension (WortuhrWidget/BarFonts). Registered here and through
+/// the Info.plist keys of the extension (UIAppFonts, ATSApplicationFontsPath).
+enum LiveBarFont {
+    static let ratios = 30...90
+
+    /// Font whose bar is width / height × 100 % as wide as high – rounded down, so it never overflows the rail.
+    static func name(width: CGFloat, height: CGFloat) -> String {
+        let r = height > 0 ? Int((width / height * 100).rounded(.down)) : 60
+        return "WortuhrBar\(min(ratios.upperBound, max(ratios.lowerBound, r)))"
+    }
+
+    static let registered: Bool = {
+        var ok = true
+        for r in ratios {
+            guard let url = Bundle.main.url(forResource: "WortuhrBar\(r)", withExtension: "ttf") else { return false }
+            ok = CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil) && ok
+        }
+        return ok
+    }()
 }

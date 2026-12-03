@@ -104,15 +104,17 @@ abgelehnt hat (mit Größe und Zahl der Einträge, letzte 12 Stunden), nach `App
 
 Gemessen auf dem Mac mit einem Diagnoseprotokoll in Debug-Builds:
 
-- Ein Widget bekommt eine Zeitleiste mit 60 Einträgen, einen pro Minute. Das System zeichnet jeden
-  Eintrag viermal (für die verschiedenen Darstellungsarten), je 12–19 ms – zusammen etwa 3,3–3,8 s
-  Prozessorzeit pro Zeitleiste.
-- 60 Einträge sind der Kompromiss: Einen ganzen Tag (1440 Einträge) bricht das System ab, weniger Einträge
-  bräuchten häufiger ein Neuladen, und jedes Neuladen zeichnet wieder eine ganze Zeitleiste.
-- Ausnahme: Das große Mac-Widget bekommt 20 Einträge. macOS speichert jeden Eintrag als Bild und lehnt
-  Zeitleisten über etwa 10 MB ab („too large timeline archive“); das Widget zeigt dann stundenlang seinen
-  letzten Eintrag. Mit 60 Einträgen kam das große Widget auf etwa 20 MB, mit 28 Einträgen auf bis zu 11,4 MB
-  (ein Eintrag braucht je nach angezeigter Uhrzeit bis zu etwa 410 KB).
+- Ein Widget bekommt einen Eintrag pro Fünf-Minuten-Schritt, denn die Wörter ändern sich nur alle fünf
+  Minuten. Den Minutenbalken dazwischen füllt das System selbst: Er ist ein Timer-Text, der ab dem letzten
+  Fünf-Minuten-Schritt hochzählt („0:00“ … „4:59“), in einer eigenen Schrift (`WortuhrBar`, erzeugt von
+  `App/tools/make_bar_font.py`), die nur die Minutenziffer zeigt – als Balken mit 0–4 Vierteln.
+- macOS speichert jeden Eintrag als Bild und lehnt Zeitleisten über etwa 10 MB ab („too large timeline
+  archive“); das Widget zeigt dann stundenlang seinen letzten Eintrag. Ein Eintrag des großen Mac-Widgets
+  braucht je nach Uhrzeit bis zu etwa 410 KB. Außerdem lädt das System ein Widget nur etwa 40–70 Mal am Tag neu.
+- Deshalb: 24 Einträge (zwei Stunden) für das kleine und mittlere Widget und auf iPhone/iPad, 20 Einträge
+  (100 Minuten, etwa 8 MB) für das große Mac-Widget – etwa 12–15 Mal Neuladen am Tag, solange das Gerät wach ist.
+  Vorher gab es einen Eintrag pro Minute; mit 28 Einträgen kam das große Widget auf bis zu 11,4 MB und wurde
+  abgelehnt, mit 20 reichte das Tagesbudget nicht.
 - Die App lädt die Widgets nur neu, wenn es nötig ist – wenn die App aktiv wird (auch nach einem Klick auf
   ein Widget) und wenn der Mac aufwacht – und höchstens einmal pro Minute. Ein Neuladen jede Minute gibt es nicht.
 - Nachts holt das System selbst bei kurzen dunklen Aufwachphasen etwa alle zwei Stunden eine neue Zeitleiste.

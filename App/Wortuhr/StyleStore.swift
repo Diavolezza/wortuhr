@@ -36,7 +36,7 @@ final class StyleStore {
 
     /// The widgets show the time from a timeline prepared in advance. When the app comes to the front
     /// (also after a click on a widget, which opens the app), they get a fresh one right away –
-    /// at most once a minute, as every new timeline draws 60 entries (about 3 s of processor time).
+    /// at most once a minute, as every new timeline draws all its entries again.
     func reloadWidgetsNow(_ reason: String) {
         guard Date().timeIntervalSince(lastActiveReload) >= 60 else {
             Diag.log("app: \(reason), no reload (last one less than a minute ago)")

@@ -103,37 +103,43 @@ struct Provider: AppIntentTimelineProvider {
     private func follows(_ config: ClockWidgetIntent?) -> Bool { config?.front == .auto }
 
     func placeholder(in context: Context) -> ClockEntry {
-        ClockEntry(date: .now, style: style(nil))
+        ClockEntry(date: Self.step(.now), style: style(nil))
     }
 
     func snapshot(for configuration: ClockWidgetIntent, in context: Context) async -> ClockEntry {
         Diag.log("snapshot family=\(context.family) preview=\(context.isPreview)")
-        return ClockEntry(date: .now, style: style(configuration), followsAppearance: follows(configuration))
+        return ClockEntry(date: Self.step(.now), style: style(configuration), followsAppearance: follows(configuration))
     }
 
-    /// One entry per minute, then WidgetKit asks again. macOS stores every entry of a timeline as
-    /// an image and rejects timelines above about 10 MB ("too large timeline archive"); the widget
-    /// then keeps showing its last entry. Measured: large Mac widget about 170–410 KB per entry
-    /// depending on the settings and the time shown, the archive grows with the area of the widget;
-    /// 10.26 MB were accepted, 11.13 MB rejected. 28 entries reached 11.4 MB.
-    /// So: 60 entries (an hour) for the small and medium widget, fewer for larger ones – 20 for the
-    /// large Mac widget (about 8.2 MB at 410 KB per entry, a reload every 20 minutes).
+    /// Start of the five-minute step that contains the date (the words change only every five minutes).
+    static func step(_ date: Date) -> Date {
+        let t = date.timeIntervalSinceReferenceDate
+        return Date(timeIntervalSinceReferenceDate: (t / 300).rounded(.down) * 300)
+    }
+
+    /// One entry per five-minute step, then WidgetKit asks again; the minute bar fills by itself in
+    /// between (LiveBar). macOS stores every entry of a timeline as an image and rejects timelines above
+    /// about 10 MB ("too large timeline archive"); the widget then keeps showing its last entry.
+    /// Measured: large Mac widget up to about 410 KB per entry, the archive grows with the area of the
+    /// widget; 10.26 MB were accepted, 11.13 MB rejected. Reloads are limited to roughly 40–70 a day.
+    /// So: 24 entries (two hours) for the small and medium widget and on iPhone/iPad, 20 for the large
+    /// Mac widget (100 minutes, about 8.2 MB) – about 12–15 reloads a day while the device is awake.
     static func entryCount(for size: CGSize) -> Int {
         #if os(macOS)
         let side = min(size.width, size.height)
-        guard side > 0 else { return 60 }
-        return max(10, min(60, Int(20 * (344 / side) * (344 / side))))
+        guard side > 0 else { return 20 }
+        return max(10, min(24, Int(20 * (344 / side) * (344 / side))))
         #else
-        return 60
+        return 24
         #endif
     }
 
     func timeline(for configuration: ClockWidgetIntent, in context: Context) async -> Timeline<ClockEntry> {
         let s = style(configuration)
-        let start = Calendar.current.dateInterval(of: .minute, for: .now)?.start ?? .now
+        let start = Self.step(.now)
         let auto = follows(configuration)
         let entries = (0..<Self.entryCount(for: context.displaySize)).map {
-            ClockEntry(date: start.addingTimeInterval(Double($0) * 60), style: s, followsAppearance: auto)
+            ClockEntry(date: start.addingTimeInterval(Double($0) * 300), style: s, followsAppearance: auto)
         }
         Diag.log("timeline family=\(context.family) preview=\(context.isPreview) lang=\(s.language.rawValue) "
                  + "front=\(s.front) entries=\(entries.count) \(Diag.stamp(entries[0].date))–\(Diag.stamp(entries[entries.count - 1].date))")
@@ -151,11 +157,11 @@ struct WortuhrWidgetView: View {
     var body: some View {
         let style = entry.style.forAppearance(light: entry.followsAppearance && colorScheme == .light)
             .forWidget(mono: renderingMode != .fullColor)
-        // Diagnostics: only the entry of the current minute and every tenth minute (each entry is
+        // Diagnostics: only the entry of the current step and every half hour (each entry is
         // rendered several times – per rendering mode and appearance)
-        let _ = (abs(entry.date.timeIntervalSinceNow) < 60 || Calendar.current.component(.minute, from: entry.date) % 10 == 0)
+        let _ = (abs(entry.date.timeIntervalSinceNow) < 300 || Calendar.current.component(.minute, from: entry.date) % 30 == 0)
             ? Diag.log("render entry=\(Diag.stamp(entry.date)) mode=\(renderingMode)") : ()
-        WordClockView(style: style, date: entry.date, plate: false)
+        WordClockView(style: style, date: entry.date, plate: false, liveBar: entry.date)
             // The placeholder shows the real letters right away instead of grey blocks
             .unredacted()
             .containerBackground(for: .widget) { style.frontColor }
