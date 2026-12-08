@@ -120,15 +120,17 @@ struct Provider: AppIntentTimelineProvider {
     /// One entry per five-minute step, then WidgetKit asks again; the minute bar fills by itself in
     /// between (LiveBar). macOS stores every entry of a timeline as an image and rejects timelines above
     /// about 10 MB ("too large timeline archive"); the widget then keeps showing its last entry.
-    /// Measured: large Mac widget up to about 410 KB per entry, the archive grows with the area of the
-    /// widget; 10.26 MB were accepted, 11.13 MB rejected. Reloads are limited to roughly 40–70 a day.
-    /// So: 24 entries (two hours) for the small and medium widget and on iPhone/iPad, 20 for the large
-    /// Mac widget (100 minutes, about 8.2 MB) – about 12–15 reloads a day while the device is awake.
+    /// Measured: the archive grows with the number of entries and the area of the widget; 10.26 MB were
+    /// accepted, 10.97 MB rejected. With the live minute bar an entry of the large Mac widget takes up to
+    /// about 562 KB (before: about 410 KB), so 20 entries reached 10.97–11.24 MB and were rejected.
+    /// Reloads are limited to roughly 40–70 a day.
+    /// So: 24 entries (two hours) for the small and medium widget and on iPhone/iPad, 14 for the large
+    /// Mac widget (70 minutes, at most about 7.9 MB) – at most about 20 reloads a day.
     static func entryCount(for size: CGSize) -> Int {
         #if os(macOS)
         let side = min(size.width, size.height)
-        guard side > 0 else { return 20 }
-        return max(10, min(24, Int(20 * (344 / side) * (344 / side))))
+        guard side > 0 else { return 14 }
+        return max(10, min(24, Int(14 * (344 / side) * (344 / side))))
         #else
         return 24
         #endif

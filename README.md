@@ -109,12 +109,14 @@ Measured on a Mac with a diagnostic log in debug builds:
   step ("0:00" … "4:59") in a font of its own (`WortuhrBar`, made by `App/tools/make_bar_font.py`) that
   shows only the minute digit – as a bar of 0–4 quarters.
 - macOS stores every entry as an image and rejects timelines above about 10 MB ("too large timeline
-  archive"); the widget then keeps showing its last entry for hours. An entry of the large Mac widget takes
-  up to about 410 KB, depending on the time shown. And the system reloads a widget only about 40–70 times a day.
-- So: 24 entries (two hours) for the small and medium widget and on iPhone/iPad, 20 entries (100 minutes,
-  about 8 MB) for the large Mac widget – about 12–15 reloads a day while the device is awake. Before, there
-  was one entry per minute; with 28 entries the large widget reached up to 11.4 MB and was rejected, with 20
-  the daily budget was not enough.
+  archive"); the widget then keeps showing its last entry for hours. With the live minute bar an entry of
+  the large Mac widget takes up to about 560 KB, depending on the time shown. And the system reloads a widget
+  only about 40–70 times a day.
+- So: 24 entries (two hours) for the small and medium widget and on iPhone/iPad, 14 entries (70 minutes,
+  at most about 7.9 MB) for the large Mac widget – at most about 20 reloads a day. Before, there was one
+  entry per minute; with 28 entries the large widget reached up to 11.4 MB and was rejected, with 20 the
+  daily budget was not enough. With the live minute bar, 20 entries (100 minutes) reached 10.97–11.24 MB
+  and were rejected as well.
 - The app reloads the widgets only when it is needed – when the app becomes active (also after a click
   on a widget) and when the Mac wakes up – and at most once a minute. There is no reload every minute.
 - At night the system itself fetches a new timeline about every two hours during short dark wake-ups.
