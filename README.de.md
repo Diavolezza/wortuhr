@@ -163,6 +163,15 @@ vergleicht Prototyp und Swift Zeile für Zeile.
 - `Tools/Phrases/main.swift` – gibt alle Zeitansagen aus Swift aus (für `prototype/check.mjs`)
 - `.github/workflows/` – CI (Bauen + Prüfen), Live-Demo auf GitHub Pages, Release bei Versions-Tags (`v1.2` …)
 
+## Vom selben Entwickler
+
+- **Appmeister**: Updates für alle Apps auf dem Mac
+  ([GitHub](https://github.com/Diavolezza/Appmeister))
+- **CreepSmash**: Tower Defense für 1 bis 4 Spieler, für iPhone, iPad und Mac
+  ([App Store](https://apps.apple.com/de/app/id6825708987), [GitHub](https://github.com/Diavolezza/CreepSmashIOS))
+- **Puzzleknecht**: zeigt, wo ein Puzzleteil hingehört, für das iPhone
+  ([App Store](https://apps.apple.com/de/app/id6840569304), [GitHub](https://github.com/Diavolezza/Puzzleknecht))
+
 ## Lizenz
 
 MIT – siehe [LICENSE](LICENSE).

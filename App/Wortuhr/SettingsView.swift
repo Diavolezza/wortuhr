@@ -62,7 +62,6 @@ struct SettingsView: View {
                 Link(a.screenSaver, destination: URL(string: "https://github.com/Diavolezza/wortuhr")!)
             }
 
-            #if os(iOS)
             if !OtherApp.available.isEmpty {
                 Section(a.otherApps) {
                     ForEach(OtherApp.available) { app in
@@ -86,12 +85,11 @@ struct SettingsView: View {
                                 }
                                 .foregroundStyle(.primary)
                             }
-                            .accessibilityHint(Text(verbatim: a.opensAppStore))
+                            .accessibilityHint(Text(verbatim: app.appStoreID == nil ? a.opensProjectPage : a.opensAppStore))
                         }
                     }
                 }
             }
-            #endif
 
             Section {
                 Button(t.copy) {

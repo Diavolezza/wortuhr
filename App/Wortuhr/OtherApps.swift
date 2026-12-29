@@ -1,17 +1,20 @@
 import Foundation
 
-/// The developer's other apps, unobtrusively at the end of the settings (iPhone/iPad only – both
-/// are iPhone apps). Same list and look as in Puzzleknecht.
+/// The developer's other apps, unobtrusively at the end of the settings. Same list and look as in Puzzleknecht.
 struct OtherApp: Identifiable {
     let id: String
     let name: String
     /// Image set in Assets.xcassets
     let icon: String
-    /// App Store ID (the number after "id"); without an ID the app is not shown
+    /// App Store ID (the number after "id"); without an ID and without `page` the app is not shown
     let appStoreID: String?
     let subtitles: [UILanguage: String]
+    /// Project page of an app that is not in the App Store
+    var page: String?
+    /// iPhone apps are not listed on the Mac
+    var onMac = true
 
-    var url: URL? { appStoreID.flatMap { URL(string: "https://apps.apple.com/app/id\($0)") } }
+    var url: URL? { (appStoreID.map { "https://apps.apple.com/app/id\($0)" } ?? page).flatMap(URL.init(string:)) }
 
     func subtitle(_ ui: UILanguage) -> String { subtitles[ui] ?? subtitles[.enGB] ?? "" }
 
@@ -27,8 +30,20 @@ struct OtherApp: Identifiable {
             .enGB: "Where does this jigsaw piece go?", .enUS: "Where does this jigsaw piece go?",
             .fr: "Où va cette pièce de puzzle ?", .it: "Dove va questo pezzo del puzzle?",
             .es: "¿Dónde va esta pieza del puzle?",
-        ]),
+        ], onMac: false),
+        OtherApp(id: "appmeister", name: "Appmeister", icon: "AppAppmeister", appStoreID: nil, subtitles: [
+            .de: "Updates für alle Apps auf dem Mac", .deCH: "Updates für alle Apps auf dem Mac",
+            .enGB: "Updates for all the apps on your Mac", .enUS: "Updates for all the apps on your Mac",
+            .fr: "Les mises à jour de toutes les apps du Mac", .it: "Gli aggiornamenti di tutte le app del Mac",
+            .es: "Las actualizaciones de todas las apps del Mac",
+        ], page: "https://github.com/Diavolezza/Appmeister"),
     ]
 
-    static var available: [OtherApp] { all.filter { $0.url != nil } }
+    static var available: [OtherApp] {
+        #if os(macOS)
+        all.filter { $0.url != nil && $0.onMac }
+        #else
+        all.filter { $0.url != nil }
+        #endif
+    }
 }
