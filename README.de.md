@@ -163,6 +163,10 @@ vergleicht Prototyp und Swift Zeile für Zeile.
 - `Tools/Phrases/main.swift` – gibt alle Zeitansagen aus Swift aus (für `prototype/check.mjs`)
 - `.github/workflows/` – CI (Bauen + Prüfen), Live-Demo auf GitHub Pages, Release bei Versions-Tags (`v1.2` …)
 
+## Architektur
+
+Die [Architekturbeschreibung nach arc42](docs/arc42.de.md) enthält Ziele, Bausteine, Abläufe, Entscheidungen und Risiken in einer Kurzfassung mit Diagrammen.
+
 ## Vom selben Entwickler
 
 - **Appmeister**: Updates für alle Apps auf dem Mac

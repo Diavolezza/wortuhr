@@ -162,6 +162,10 @@ at the same time don’t touch) and compares prototype and Swift line by line.
 - `Tools/Phrases/main.swift` – prints all time phrases from Swift (for `prototype/check.mjs`)
 - `.github/workflows/` – CI (build + check), live demo on GitHub Pages, release on version tags (`v1.2` …)
 
+## Architecture
+
+The [architecture description based on arc42](docs/arc42.md) covers goals, building blocks, runtime behaviour, decisions and risks in a short version with diagrams.
+
 ## Also by the same developer
 
 - **Appmeister**: updates for all the apps on your Mac
