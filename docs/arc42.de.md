@@ -178,6 +178,7 @@ Die App lädt die Widgets neu, wenn sich eine Einstellung ändert, wenn sie akti
 
 - **Bildschirmschoner:** Ein Versions-Tag startet `release.yml` in GitHub Actions. Der Workflow prüft die Zeitansagen, baut für Apple Silicon und Intel, signiert, lässt beglaubigen, veröffentlicht das Release und aktualisiert den Cask.
 - **App:** `App/release.sh` baut auf dem Mac des Entwicklers und lädt das Ergebnis zu App Store Connect hoch. Das Xcode-Projekt wird mit XcodeGen aus `App/project.yml` erzeugt.
+- **Kontrolle:** `ci.yml` baut bei jedem Push auf `main` und bei jedem Pull Request den Bildschirmschoner sowie die App mit Widgets für macOS und den iOS-Simulator, ohne Signatur.
 
 Bildschirmschoner und App haben getrennte Versionsnummern.
 
@@ -211,7 +212,6 @@ Bildschirmschoner und App haben getrennte Versionsnummern.
 | Die Grenze von etwa 10 MB für Zeitleisten ist gemessen und kann sich ändern. | Abstand zur Grenze (höchstens etwa 7,9 MB), Kontrolle mit `widget-check.sh` |
 | Der Minutenbalken im Widget setzt voraus, dass das System den Timer-Text im Format „0:00“ ausgibt. | Nach neuen Versionen von iOS und macOS von Hand prüfen |
 | Darstellung und Einstellungen sind für Bildschirmschoner und App getrennt programmiert. | `App/build.sh --snapshots` erzeugt Bilder für den Vergleich von Hand. |
-| GitHub Actions baut nur den Bildschirmschoner, nicht die App. | `App/build.sh` baut die App für macOS und iOS auf dem Mac des Entwicklers. |
 | Die Oberfläche hat keine automatischen Tests. | Automatisch geprüft werden Raster und Zeitansagen, die Oberfläche von Hand. |
 | Eine Person betreut die Wortuhr. | Diese Beschreibung und offener Quelltext |
 

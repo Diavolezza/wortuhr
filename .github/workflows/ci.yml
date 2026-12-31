@@ -1,4 +1,4 @@
-# Builds the screen saver and checks all time phrases (prototype vs. Swift) on every push.
+# Builds the screen saver, the app and the widgets and checks all time phrases (prototype vs. Swift) on every push.
 name: CI
 
 on:
@@ -18,3 +18,17 @@ jobs:
         run: ./build.sh --no-install
       - name: Check grids and time phrases
         run: node prototype/check.mjs
+
+  build-app:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: |
+          xcodebuild -version
+          command -v xcodegen || brew install xcodegen
+      - name: Build app and widgets (macOS and iOS Simulator, unsigned)
+        run: bash App/build.sh
+      - name: Show the end of the build log
+        if: failure()
+        run: tail -n 100 App/build.log

@@ -178,6 +178,7 @@ The app reloads the widgets when a setting changes, when the app becomes active 
 
 - **Screen saver:** a version tag starts `release.yml` in GitHub Actions. The workflow checks the time phrases, builds for Apple Silicon and Intel, signs, has the result notarised, publishes the release and updates the cask.
 - **App:** `App/release.sh` builds on the developer's Mac and uploads the result to App Store Connect. XcodeGen creates the Xcode project from `App/project.yml`.
+- **Check:** on every push to `main` and on every pull request, `ci.yml` builds the screen saver and the app with widgets for macOS and the iOS Simulator, unsigned.
 
 Screen saver and app have separate version numbers.
 
@@ -211,7 +212,6 @@ Screen saver and app have separate version numbers.
 | The limit of about 10 MB for timelines was measured and may change. | Distance to the limit (at most about 7.9 MB), check with `widget-check.sh` |
 | The minute bar in the widget requires the system to output the timer text in the format “0:00”. | Check by hand after new versions of iOS and macOS |
 | Drawing and settings are programmed separately for screen saver and app. | `App/build.sh --snapshots` creates images for a comparison by hand. |
-| GitHub Actions builds only the screen saver, not the app. | `App/build.sh` builds the app for macOS and iOS on the developer's Mac. |
 | The user interface has no automated tests. | Grids and time phrases are checked automatically, the user interface by hand. |
 | One person maintains Wortuhr. | This description and open source code |
 
